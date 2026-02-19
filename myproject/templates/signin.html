@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+    div{
+        background-color: green;
+        width: 420px;      /* set width */
+        height: 420px;     /* set height */
+        margin: auto;      /* center horizontally */
+        margin-top: 100px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+        input{
+        width:90%;
+        padding:8px;
+        }
+        button{
+        padding: 8px 20px;
+        }
+a{
+    text-decoration:none;    }
+    </style>
+</head>
+{% if messages %}
+    {% for message in messages %}
+        <p style="color:red;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+<body>
+<div>
+    <h1>Login</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type ="text" name="name" placeholder="Enter your username"><br> <br> <br> <br>
+        <input type ="password" name="password" placeholder="Password"><br> <br><br> <br>
+        <button>submit</button><br>
+        <br>
+         new user?&nbsp;<button><a href="{% url 'signup' %}">Register</a></button><br>
+</div>
+</body>
+</html>

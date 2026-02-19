@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> </title>
+    <style>
+
+    div{
+        background-color: blue;
+        width: 420px;      /* set width */
+        height: 420px;     /* set height */
+        margin: auto;      /* center horizontally */
+        margin-top: 100px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+        input{
+        width:90%;
+        padding:8px;
+        }
+        button{
+        padding: 8px 20px;
+        }
+</style>
+</head>
+<body>
+
+<div>
+    <center>
+    <h1>Signup</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" placeholder="Enter your name" name="name"><br><br>
+        <input type="email" placeholder="Email" name="email"><br><br>
+        <input type="number" placeholder="Number" name="phone"><br><br>
+        <input type="password" placeholder="Password" name="password"><br><br>
+        <button>Submit</button><br>
+
+    </form>
+</center>
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo</title>
+ <style>
+    body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: Arial, sans-serif;
+    }
+
+    div {
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: #ffffff;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    form {
+        background-color: #ffffff;
+        width: 360px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    input[type="text"],
+    input[type="date"] {
+        width: 90%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    button {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        color: white;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+     table {
+    width: 70%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+th {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f6ff;
+}
+
+tr:hover {
+    background-color: #e6e9ff;
+    transition: 0.3s;
+}
+
+.action-btn {
+    background: #28a745;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.action-btn:hover {
+    background: #218838;
+}
+
+</style>
+
+
+</head>
+<body>
+<div>
+    <center>
+        <h1>TODO APP</h1>
+        <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter task"><br><br><br><br>
+        <input type="date" name="date" placeholder="Select your date"><br><br><br><br><br>
+        <button type="submit">Add</button>
+        </form>
+    </center>
+
+<hr>
+
+<center>
+<h2 style="color:white;">Todo List</h2>
+
+<table border="1" style="background:white; width:60%; border-collapse:collapse;">
+    <tr>
+        <th>Task</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for todo in tasks %}
+    <tr>
+        <td>{{ todo.title }}</td>
+        <td>{{ todo.date }}</td>
+        <td>
+            <a href="{% url 'delete' todo.id %}" class="action-btn">
+    Completed
+</a>
+
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No todos added</td>
+    </tr>
+    {% endfor %}
+</table>
+</center>
+
+</div>
+
+</body>
+</html>
